@@ -1207,7 +1207,6 @@ struct Appearance: View {
                     "Use music visualizer spectrogram",
                     isOn: $useMusicVisualizer.animation()
                 )
-                .disabled(true)
                 if !useMusicVisualizer {
                     if customVisualizers.count > 0 {
                         Picker(
@@ -1234,7 +1233,7 @@ struct Appearance: View {
             } header: {
                 HStack {
                     Text("Custom music live activity animation")
-                    customBadge(text: "Coming soon")
+                    // customBadge(text: "Coming soon")
                 }
             }
 
@@ -1242,11 +1241,18 @@ struct Appearance: View {
                 List {
                     ForEach(customVisualizers, id: \.self) { visualizer in
                         HStack {
-                            LottieView(
-                                url: visualizer.url, speed: visualizer.speed,
-                                loopMode: .loop
-                            )
-                            .frame(width: 30, height: 30, alignment: .center)
+                            ZStack {
+                                Color.clear
+                                
+                                LottieView(
+                                    url: visualizer.url, 
+                                    speed: visualizer.speed,
+                                    loopMode: .loop
+                                )
+                            }
+                            .frame(width: 30, height: 30)
+                            .fixedSize()
+                            
                             Text(visualizer.name)
                             Spacer(minLength: 0)
                             if selectedVisualizer == visualizer {
